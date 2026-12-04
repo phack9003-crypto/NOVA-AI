@@ -1,0 +1,40 @@
+
+name: Build NOVA AI APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extract NOVA AI ZIP
+        run: |
+          unzip -q NOVA_AI_Updated_Project.zip -d extracted
+          mkdir -p buildsrc
+          cp -a extracted/NOVA_AI_Android_Project/. buildsrc/
+
+      - name: Build Android APK
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: '8.9'
+          arguments: assembleDebug
+          build-root-directory: buildsrc
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-AI-APK
+          path: buildsrc/app/build/outputs/apk/debug/app-debug.apk
