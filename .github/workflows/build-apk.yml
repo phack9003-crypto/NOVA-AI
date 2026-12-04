@@ -38,3 +38,6 @@ jobs:
         with:
           name: NOVA-AI-APK
           path: buildsrc/app/build/outputs/apk/debug/app-debug.apk
+      - name: Generate Gradle Wrapper
+        run: gradle wrapper --gradle-version 8.9
+        working-directory: buildsrc
